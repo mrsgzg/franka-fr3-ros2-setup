@@ -116,7 +116,7 @@ rosdep update
 ### 2.2 一键安装 libfranka + franka_ros2
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USER>/franka-fr3-ros2-setup.git
+git clone https://github.com/mrsgzg/franka-fr3-ros2-setup.git
 cd franka-fr3-ros2-setup
 bash scripts/install.sh
 ```
