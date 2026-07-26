@@ -1,0 +1,24 @@
+diff --git a/franka_semantic_components/CMakeLists.txt b/franka_semantic_components/CMakeLists.txt
+index 82bfe95..a26b3f5 100644
+--- a/franka_semantic_components/CMakeLists.txt
++++ b/franka_semantic_components/CMakeLists.txt
+@@ -15,6 +15,7 @@ option(CHECK_TIDY "Adds clang-tidy tests" OFF)
+ 
+ set(THIS_PACKAGE_INCLUDE_DEPENDS
+     Franka
++    controller_interface
+     franka_hardware
+     franka_msgs
+     geometry_msgs
+diff --git a/franka_semantic_components/package.xml b/franka_semantic_components/package.xml
+index aabbe25..683623c 100644
+--- a/franka_semantic_components/package.xml
++++ b/franka_semantic_components/package.xml
+@@ -14,6 +14,7 @@
+   <depend>sensor_msgs</depend>
+   <depend>geometry_msgs</depend>
+   <depend>hardware_interface</depend>
++  <depend>controller_interface</depend>
+   <depend>franka_hardware</depend>
+ 
+   <test_depend>ament_cmake_clang_format</test_depend>

@@ -1,0 +1,79 @@
+diff --git a/franka_hardware/src/franka_hardware_interface.cpp b/franka_hardware/src/franka_hardware_interface.cpp
+index bba8ca0..d0403fe 100644
+--- a/franka_hardware/src/franka_hardware_interface.cpp
++++ b/franka_hardware/src/franka_hardware_interface.cpp
+@@ -168,7 +168,14 @@ hardware_interface::return_type FrankaHardwareInterface::read(const rclcpp::Time
+   if (hw_franka_model_ptr_ == nullptr) {
+     hw_franka_model_ptr_ = robot_->getModel();
+   }
+-  hw_franka_robot_state_ = robot_->readOnce();
++  // libfranka throws on robot-side reflexes (e.g. communication_constraints_violation).
++  // Report it as a hardware error instead of letting it escape and terminate the process.
++  try {
++    hw_franka_robot_state_ = robot_->readOnce();
++  } catch (const franka::Exception& e) {
++    RCLCPP_ERROR(getLogger(), "Robot read failed: %s", e.what());
++    return hardware_interface::return_type::ERROR;
++  }
+ 
+   initializePositionCommands(hw_franka_robot_state_);
+ 
+@@ -193,29 +200,35 @@ hardware_interface::return_type FrankaHardwareInterface::write(const rclcpp::Tim
+     return hardware_interface::return_type::ERROR;
+   }
+ 
+-  if (velocity_joint_interface_running_) {
+-    robot_->writeOnce(hw_velocity_commands_);
+-  } else if (effort_interface_running_) {
+-    robot_->writeOnce(hw_effort_commands_);
+-  } else if (position_joint_interface_running_ && !first_position_update_ &&
+-             !initial_joint_position_update_) {
+-    robot_->writeOnce(hw_position_commands_);
+-  } else if (velocity_cartesian_interface_running_ && elbow_command_interface_running_ &&
+-             !first_elbow_update_) {
+-    // Wait until the first read pass after robot controller is activated to write the elbow
+-    // command to the robot
+-    robot_->writeOnce(hw_cartesian_velocities_, hw_elbow_command_);
+-  } else if (pose_cartesian_interface_running_ && elbow_command_interface_running_ &&
+-             !first_cartesian_pose_update_ && !first_elbow_update_) {
+-    // Wait until the first read pass after robot controller is activated to write the elbow
+-    // command to the robot
+-    robot_->writeOnce(hw_cartesian_pose_, hw_elbow_command_);
+-  } else if (pose_cartesian_interface_running_ && !first_cartesian_pose_update_) {
+-    // Wait until the first read pass after robot controller is activated to write the cartesian
+-    // pose
+-    robot_->writeOnce(hw_cartesian_pose_);
+-  } else if (velocity_cartesian_interface_running_ && !elbow_command_interface_running_) {
+-    robot_->writeOnce(hw_cartesian_velocities_);
++  // Same rationale as in read(): a robot-side reflex must not terminate the process.
++  try {
++    if (velocity_joint_interface_running_) {
++      robot_->writeOnce(hw_velocity_commands_);
++    } else if (effort_interface_running_) {
++      robot_->writeOnce(hw_effort_commands_);
++    } else if (position_joint_interface_running_ && !first_position_update_ &&
++               !initial_joint_position_update_) {
++      robot_->writeOnce(hw_position_commands_);
++    } else if (velocity_cartesian_interface_running_ && elbow_command_interface_running_ &&
++               !first_elbow_update_) {
++      // Wait until the first read pass after robot controller is activated to write the elbow
++      // command to the robot
++      robot_->writeOnce(hw_cartesian_velocities_, hw_elbow_command_);
++    } else if (pose_cartesian_interface_running_ && elbow_command_interface_running_ &&
++               !first_cartesian_pose_update_ && !first_elbow_update_) {
++      // Wait until the first read pass after robot controller is activated to write the elbow
++      // command to the robot
++      robot_->writeOnce(hw_cartesian_pose_, hw_elbow_command_);
++    } else if (pose_cartesian_interface_running_ && !first_cartesian_pose_update_) {
++      // Wait until the first read pass after robot controller is activated to write the cartesian
++      // pose
++      robot_->writeOnce(hw_cartesian_pose_);
++    } else if (velocity_cartesian_interface_running_ && !elbow_command_interface_running_) {
++      robot_->writeOnce(hw_cartesian_velocities_);
++    }
++  } catch (const franka::Exception& e) {
++    RCLCPP_ERROR(getLogger(), "Robot write failed: %s", e.what());
++    return hardware_interface::return_type::ERROR;
+   }
+ 
+   return hardware_interface::return_type::OK;
