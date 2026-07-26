@@ -1,10 +1,15 @@
 # Franka Research 3 + ROS 2 Humble Setup Guide
 
+> **University of Manchester — Department of Computer Science**
+> Franka Panda Lab, Room 1.20
+
 **English** | [简体中文](README.zh-CN.md)
 
 A complete, working setup for controlling a **Franka Research 3 (FR3)** with **ROS 2 Humble + MoveIt** on **Ubuntu 22.04 / x86_64**.
 
-This documents a configuration that has been **verified on real hardware** — including how the version compatibility chain was derived, two upstream patches you must apply, and the real-time scheduling setup.
+This documents a configuration that has been **verified on the robot in Room 1.20** — including how the version compatibility chain was derived, two upstream patches you must apply, and the real-time scheduling setup.
+
+Written so that anyone joining the lab can get from a bare Ubuntu install to a moving arm without rediscovering the same pitfalls. The material is general enough to be useful to any FR3 user, but the specific version numbers here are those of the Room 1.20 robot — check [Section 1](#1-determine-your-version-chain) against your own hardware before copying them.
 
 > ⚠️ **Version matching is where this goes wrong most often.** The libfranka version is uniquely determined by your robot's firmware (System Image). Install the wrong one and the robot will simply refuse to connect. Start with [Section 1](#1-determine-your-version-chain).
 
@@ -397,6 +402,12 @@ For learning-based control (RL policies, VLA models), run **policy inference** a
 - [libfranka (GitHub)](https://github.com/frankarobotics/libfranka)
 - [ROS 2 Humble documentation](https://docs.ros.org/en/humble/)
 - [Real-time kernel setup (if you need PREEMPT_RT)](https://frankarobotics.github.io/docs/libfranka/docs/real_time_kernel.html)
+
+## About
+
+Maintained for the Franka Research 3 in **Room 1.20, Department of Computer Science, University of Manchester**.
+
+Corrections and additions from lab members are welcome — if you hit a problem not covered in [Section 6](#6-troubleshooting), please add it once you've solved it. The troubleshooting table is the most valuable part of this document precisely because every row cost someone an afternoon.
 
 ## License
 

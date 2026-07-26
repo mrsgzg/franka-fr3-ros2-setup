@@ -3,6 +3,9 @@
 # Franka Research 3 + ROS 2 Humble installer
 # Franka Research 3 + ROS 2 Humble 安装脚本
 #
+# University of Manchester, Department of Computer Science
+# Franka Panda Lab, Room 1.20
+#
 # Builds and installs libfranka and franka_ros2, applying the two required
 # upstream patches.
 # 编译安装 libfranka 与 franka_ros2,并应用两个必需的上游补丁。

@@ -3,6 +3,9 @@
 # Environment self-check — run this first when something breaks
 # 环境自检 —— 出问题时先跑这个
 #
+# University of Manchester, Department of Computer Science
+# Franka Panda Lab, Room 1.20
+#
 # Usage / 用法: bash scripts/check_env.sh [ROBOT_IP]
 #
 # Read-only. Changes nothing, and will not make the robot move.

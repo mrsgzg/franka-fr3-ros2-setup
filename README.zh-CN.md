@@ -1,10 +1,15 @@
 # Franka Research 3 + ROS 2 Humble 配置指南
 
+> **曼彻斯特大学 计算机科学系**（University of Manchester, Department of Computer Science）
+> Franka Panda 实验室，1.20 房间
+
 [English](README.md) | **简体中文**
 
 在 **Ubuntu 22.04 / x86_64** 上，用 **ROS 2 Humble + MoveIt** 控制 **Franka Research 3 (FR3)** 真机的完整配置流程。
 
-这份文档记录的是一套**实际跑通过的配置** —— 包含版本匹配关系的推导过程、两个必须打的上游代码补丁，以及实时调度配置。全部内容都在真机上验证过。
+这份文档记录的是一套**实际跑通过的配置** —— 包含版本匹配关系的推导过程、两个必须打的上游代码补丁，以及实时调度配置。全部内容都在 **1.20 房间的这台机器人上**验证过。
+
+写这份文档的目的是让新加入实验室的人能从一台裸装的 Ubuntu 一路走到机械臂动起来，不用把同样的坑再踩一遍。内容对任何 FR3 用户都通用，但**文中的具体版本号是 1.20 房间那台机器人的** —— 照抄前请先按[第 1 节](#1-先确认版本匹配)核对你自己的硬件。
 
 > ⚠️ **版本匹配是这件事里最容易翻车的地方。** libfranka 的版本由机器人固件（System Image）唯一决定，装错版本会直接被机器人拒绝连接。请务必先读[第 1 节](#1-先确认版本匹配)。
 
@@ -397,6 +402,12 @@ ros2 daemon stop && ros2 daemon start    # 清理发现缓存
 - [libfranka (GitHub)](https://github.com/frankarobotics/libfranka)
 - [ROS 2 Humble 文档](https://docs.ros.org/en/humble/)
 - [实时内核设置（如需 PREEMPT_RT）](https://frankarobotics.github.io/docs/libfranka/docs/real_time_kernel.html)
+
+## 关于
+
+本文档为**曼彻斯特大学计算机科学系 1.20 房间**的 Franka Research 3 维护。
+
+欢迎实验室成员补充修正 —— 如果你遇到了[第 6 节](#6-故障排查)没有涵盖的问题，解决之后请加进去。故障排查那张表是这份文档里最有价值的部分，因为每一行都是有人花了半天时间换来的。
 
 ## 许可
 

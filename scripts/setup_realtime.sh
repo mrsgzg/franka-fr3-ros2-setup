@@ -3,6 +3,9 @@
 # Configure real-time scheduling permissions for Franka FCI
 # 配置 Franka FCI 所需的实时调度权限
 #
+# University of Manchester, Department of Computer Science
+# Franka Panda Lab, Room 1.20
+#
 # This script does NOT swap your kernel. It only configures rtprio permissions
 # so the control thread can use SCHED_FIFO — which works on a generic kernel
 # and is the highest-value single step.
